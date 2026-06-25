@@ -1,0 +1,27 @@
+{% extends 'booking/base.html' %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2>Доступні кімнати та місця</h2>
+        <div class="btn-group my-3" role="group">
+            <a href="{% url 'room_list' %}" class="btn btn-outline-secondary">Всі типи</a>
+            {% for code, name in room_types %}
+                <a href="?room_type={{ code }}" class="btn btn-outline-primary">{{ name }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    {% for room in rooms %}
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ room.title }}</h5>
+                    {# Тут був незавершений тег < і пропущений закриваючий тег div, виправлено нижче #}
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
